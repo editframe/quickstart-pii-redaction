@@ -1,0 +1,74 @@
+{
+  "steps": {
+    "probe": { "type": "probe" },
+    "frames": { "type": "sample_frames", "needs": ["probe"], "with": { "every_ms": 250 } },
+    "transcript": { "type": "transcribe", "needs": ["probe"], "with": { "language": "en" } },
+    "face_and_speech": {
+      "type": "detect_pii",
+      "needs": ["frames", "transcript"],
+      "with": { "faces": "all", "speech": ["person", "email", "phone"] }
+    },
+    "screen_text": {
+      "type": "llm",
+      "needs": ["frames", "probe"],
+      "with": {
+        "provider": "google",
+        "model": "gemini-4-carbon",
+        "include": ["probe"],
+        "max_frames": 16,
+        "instructions": "Find visible names, email addresses and phone numbers in the recording. Look at screen fields, on-screen titles, name badges and labels. Ignore generic labels, interface controls, charts and faces. Return one pii.screen_text annotation per sensitive value and continuous visibility interval. Inspect the sampled frames and their t_ms to find the intervals. Use start_ms 0 and the input duration as end_ms for values visible throughout. Give each box enough padding to cover the whole sensitive value, including punctuation, and keep the field label visible. Keyframe boxes use x, y, w and h as fractions of the full frame, measured from the top left. Use at least one box per region, with another keyframe when it moves. Use generic labels like Email address. Do not transcribe or echo the value. Return an empty regions array if nothing qualifies.",
+        "output": {
+          "mode": "json",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "regions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": { "type": "string", "enum": ["pii.screen_text"] },
+                    "label": { "type": "string" },
+                    "start_ms": { "type": "integer", "minimum": 0 },
+                    "end_ms": { "type": "integer", "minimum": 0 },
+                    "keyframes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t_ms": { "type": "integer", "minimum": 0 },
+                          "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                          "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                          "w": { "type": "number", "minimum": 0, "maximum": 1 },
+                          "h": { "type": "number", "minimum": 0, "maximum": 1 }
+                        },
+                        "required": ["t_ms", "x", "y", "w", "h"]
+                      }
+                    }
+                  },
+                  "required": ["kind", "label", "start_ms", "end_ms", "keyframes"]
+                }
+              }
+            },
+            "required": ["regions"]
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "review",
+      "needs": ["face_and_speech", "screen_text"],
+      "with": {
+        "instructions": "Check the recording against the proposed masks and mute ranges. Add any missed detail and adjust coverage before approving. For each kind you correct, include every annotation of that kind that should be rendered. Reject if you cannot verify coverage.",
+        "expires_after_ms": 86400000,
+        "on_expiry": "reject"
+      }
+    },
+    "redact": {
+      "type": "redact_render",
+      "needs": ["review"],
+      "with": { "kinds": ["pii.face", "pii.screen_text", "pii.speech"], "captions": true }
+    }
+  }
+}

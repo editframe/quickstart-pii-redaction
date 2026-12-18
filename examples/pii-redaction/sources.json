@@ -1,0 +1,144 @@
+{
+  "use_case": "pii-redaction",
+  "title": "PII redaction",
+  "notes": "A staged support walkthrough and four workplace recordings from fixed, handheld, interview, and screen capture cameras.",
+  "items": [
+    {
+      "id": "synthetic-support-recording",
+      "title": "Staged support walkthrough",
+      "kind": "video",
+      "page_url": "https://assets.editframe.com/pipelines/demos/pii-redaction/before-redaction-53293a99daf4.mp4",
+      "download_url": "https://assets.editframe.com/pipelines/demos/pii-redaction/before-redaction-53293a99daf4.mp4",
+      "licence": {
+        "id": "LicenseRef-Editframe-synthesized",
+        "url": "https://editframe.com/terms",
+        "parts": [
+          {
+            "part": "video",
+            "source": "synthetic-support-recording"
+          },
+          {
+            "part": "voice",
+            "source": "piper-en_US-kristin-medium"
+          }
+        ]
+      },
+      "licence_evidence_url": "https://assets.editframe.com/pipelines/demos/pii-redaction/before-redaction-53293a99daf4.mp4",
+      "attribution": "Editframe",
+      "notices": [
+        "Original staged screen recording with an AI-generated portrait and fictional contact details. Narration synthesized with Piper."
+      ],
+      "sha256": "53293a99daf4745576db06268a8bc9ee43980d00e81ea8a79f32dc51e7cc9e2a",
+      "bytes": 347160,
+      "duration_ms": 17000,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "piper-en_US-kristin-medium",
+      "title": "Piper voice en_US-kristin-medium (model)",
+      "kind": "model",
+      "page_url": "https://huggingface.co/rhasspy/piper-voices/tree/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_US/kristin/medium",
+      "download_url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_US/kristin/medium/en_US-kristin-medium.onnx",
+      "licence": {
+        "id": "MIT",
+        "url": "https://opensource.org/license/mit"
+      },
+      "licence_evidence_url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_US/kristin/medium/MODEL_CARD",
+      "attribution": "Piper voice en_US-kristin-medium by Bryce Beattie, trained on LibriVox public-domain recordings (rhasspy/piper-voices, MIT)",
+      "notices": [
+        "Voice model weights are distributed in rhasspy/piper-voices under MIT; this voice was trained only on LibriVox recordings, which are public domain (MODEL_CARD).",
+        "Synthesized speech must be disclosed as synthetic where it is published."
+      ],
+      "sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+      "bytes": 63531379,
+      "duration_ms": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "id": "factory-walkway",
+      "title": "Factory walkway, clip 4_te12",
+      "kind": "video",
+      "page_url": "https://data.mendeley.com/datasets/xjmtb22pff/1",
+      "download_url": "https://huggingface.co/datasets/Voxel51/Safe_and_Unsafe_Behaviours/resolve/7369ff1830b5f6c00f7d7383eeeaa90704bfc5b5/data/4_te12.mp4",
+      "licence": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "licence_evidence_url": "https://data.mendeley.com/datasets/xjmtb22pff/1",
+      "attribution": "Oğuzhan Önal and Emre Dandıl, Video Dataset for Safe and Unsafe Behaviours, version 1. \"Factory walkway, clip 4_te12\" (4_te12.mp4).",
+      "notices": [
+        "Credit the authors and identify the redactions. The dataset says its authors obtained company and employee permissions for collection. The demo shows routine work and uses a reviewed redacted copy."
+      ],
+      "sha256": "f78e3055b39b5a2daa3f39097c40efab9e94abae0750c09199a864027cdb8f76",
+      "bytes": 14176101,
+      "duration_ms": 7008,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "building-site",
+      "title": "Men at work in building site",
+      "kind": "video",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Men_at_work_in_building_site.webm",
+      "licence": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "licence_evidence_url": "https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm",
+      "attribution": "Akum20, Wikimedia Commons.",
+      "notices": [
+        "Creator dedicated the original to the public domain under CC0 1.0."
+      ],
+      "sha256": "f7cbf03f56e0a864ddba057c47b8a67c57f176e10e04995c59e14d8ab00024d7",
+      "bytes": 6674729,
+      "duration_ms": 5243,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "construction-interview",
+      "title": "Q & A with Fort Bliss Replacement Hospital Construction Manager",
+      "kind": "video",
+      "page_url": "https://www.dvidshub.net/video/737984/q-with-fort-bliss-replacement-hospital-construction-manager",
+      "download_url": "https://d34w7g4gy10iej.cloudfront.net/video/2002/DOD_107650472/DOD_107650472-1024x576-1769k.mp4",
+      "licence": {
+        "id": "LicenseRef-DVIDS-Public-Domain",
+        "url": "https://www.dvidshub.net/about/copyright"
+      },
+      "licence_evidence_url": "https://www.dvidshub.net/video/737984/q-with-fort-bliss-replacement-hospital-construction-manager",
+      "attribution": "Trevor Welsh, U.S. Army Corps of Engineers, Fort Worth District, via DVIDS.",
+      "notices": [
+        "DVIDS marks the original as public domain. Obscure distinctive military marks in promotional uses and include the DVIDS non-endorsement notice."
+      ],
+      "sha256": "fabfd64e0d9312970f4a1dd7fb30f448de0211821b0868047569691f2c2655c5",
+      "bytes": 54744332,
+      "duration_ms": 231798,
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "id": "field-software",
+      "title": "Collecting Manual Verticals in TRDI SxS Pro",
+      "kind": "video",
+      "page_url": "https://www.usgs.gov/media/videos/collecting-manual-verticals-trdi-sxs-pro",
+      "download_url": "https://usgs-ocapsv2-public-input-media.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/TRDIManVert.mp4",
+      "licence": {
+        "id": "LicenseRef-USGS-Public-Domain",
+        "url": "https://www.usgs.gov/media/videos/collecting-manual-verticals-trdi-sxs-pro#sources-usage"
+      },
+      "licence_evidence_url": "https://www.usgs.gov/media/videos/collecting-manual-verticals-trdi-sxs-pro",
+      "attribution": "U.S. Geological Survey, Communications and Publishing.",
+      "notices": [
+        "USGS marks the video public domain on the source page. The source uses trade names for descriptive purposes."
+      ],
+      "sha256": "b87cb8f756ff8bf6f81aa569f15fe4817598332589d9ac2c7c8d4a24eb6ab917",
+      "bytes": 6034897,
+      "duration_ms": 190822,
+      "width": 1570,
+      "height": 984
+    }
+  ]
+}
